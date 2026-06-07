@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XuanLife - 小玄团 AI 智能体问天版</title>
+    <meta
+      name="description"
+      content="XuanLife 小玄团 AI 智能体问天版，支持云端智能体回复与本地智能体兜底。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="web-body">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="XuanLife 首页">
+        <span class="brand-pet tiny-pet" aria-hidden="true">
+          <span class="ear left"></span><span class="ear right"></span>
+          <span class="face"><i></i><i></i><b></b></span>
+        </span>
+        <span>
+          <strong>XuanLife</strong>
+          <small>小玄团陪你慢慢清楚</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="网站导航">
+        <a href="#today">今日</a>
+        <a href="#features">功能</a>
+        <a href="#energy">能量广场</a>
+        <a href="#avatar">数字形象</a>
+        <a href="#ask">问天</a>
+        <a href="#rhythm">节律</a>
+        <a href="#account">账户</a>
+      </nav>
+      <div class="top-actions">
+        <span class="account-chip" id="headerAccountName">未登录</span>
+        <a class="pill-button ghost-button moon-button" href="./app.html">打开小程序原型</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="floating-shape shape-heart"></div>
+        <div class="floating-shape shape-star"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">浅鼠尾草绿正念 App × 东方节律 × AI 陪伴</p>
+          <h1>让今天慢慢清楚起来</h1>
+          <p class="hero-text">
+            XuanLife 不预测命运，也不替你做决定。它陪你记录心情、整理困惑、看清当下，
+            再给出一个今天就能完成的小行动。
+          </p>
+          <div class="hero-actions">
+            <a class="pill-button primary-button paw-button" href="#today">开始今天</a>
+            <button class="pill-button soft-button cloud-button" type="button" id="openAskDialog">体验问天模式</button>
+            <a class="pill-button soft-button sparkle-button" href="#energy">能量广场</a>
+            <a class="pill-button soft-button avatar-button" href="#avatar">创建数字形象</a>
+          </div>
+          <div class="warm-principles" aria-label="产品原则">
+            <span>不恐吓</span>
+            <span>不宿命</span>
+            <span>轻行动</span>
+            <span>有抱抱感</span>
+          </div>
+        </div>
+
+        <div class="hero-stage" aria-label="手机小程序预览">
+          <div class="pet-orbit">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="mascot big-mascot" aria-label="小玄团卡通萌宠">
+            <span class="ear left"></span>
+            <span class="ear right"></span>
+            <span class="tail"></span>
+            <span class="face"><i></i><i></i><b></b></span>
+            <span class="blush left"></span>
+            <span class="blush right"></span>
+            <span class="bell"></span>
+          </div>
+          <div class="phone-card">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="screen-top">
+                <div>
+                  <span class="mini-label">今日能量</span>
+                  <h2>缓行，先抱抱自己</h2>
+                </div>
+                <span class="paw-badge" aria-hidden="true"></span>
+              </div>
+              <div class="candy-ring" aria-label="今日状态指数 78">
+                <svg viewBox="0 0 140 140" role="img">
+                  <circle class="ring-back" cx="70" cy="70" r="55"></circle>
+                  <circle class="ring-main" cx="70" cy="70" r="55"></circle>
+                  <g class="ring-dots">
+                    <circle cx="70" cy="15" r="6"></circle>
+                    <circle cx="125" cy="70" r="5"></circle>
+                    <circle cx="70" cy="125" r="6"></circle>
+                    <circle cx="15" cy="70" r="5"></circle>
+                  </g>
+                </svg>
+                <strong>78</strong>
+              </div>
+              <article class="fortune-slip">
+                <span>今日签</span>
+                <p>缓行之日，先抱抱自己，再求外。</p>
+              </article>
+              <div class="mini-chat">
+                <p class="pet-bubble">今天只完成一件小事也很好。</p>
+                <p class="user-bubble">那我先做什么？</p>
+                <p class="pet-bubble">先写下最困扰你的一个问题。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="today" class="section-block">
+        <div class="section-title">
+          <p class="eyebrow">Daily Guide</p>
+          <h2>30 秒领取今天的小小方向</h2>
+          <p>用柔软贴纸、糖果五行和小玄团提示，把状态变成可以执行的小行动。</p>
+        </div>
+
+        <div class="today-grid">
+          <article class="large-card today-card">
+            <div class="card-header">
+              <span class="sticker-label">今日能量卡</span>
+              <span class="date-pill" id="todayDatePill">今天</span>
+            </div>
+            <p class="live-date-note" id="todayDateTime">正在读取当前日期时间...</p>
+            <div class="score-wrap">
+              <div>
+                <span>状态指数</span>
+                <strong>78</strong>
+              </div>
+              <p>今天的节律更适合整理信息，而不是急着证明什么。</p>
+            </div>
+            <div class="element-row">
+              <button class="element-ball active" data-element="木">木</button>
+              <button class="element-ball fire" data-element="火">火</button>
+              <button class="element-ball earth" data-element="土">土</button>
+              <button class="element-ball metal" data-element="金">金</button>
+              <button class="element-ball water" data-element="水">水</button>
+            </div>
+            <p class="element-note" id="elementNote">木气偏盛，适合学习、整理思路，也适合给计划留出一点生长空间。</p>
+            <button class="pill-button primary-button sticker-button" type="button" id="taskButton">生成我的三步行动</button>
+            <div class="share-panel" id="sharePanel">
+              <label class="share-toggle">
+                <input type="checkbox" id="shareSwitch" />
+                <span class="toggle-track"></span>
+                <strong>发布到能量广场</strong>
+              </label>
+              <div class="share-options" id="shareOptions" hidden>
+                <p id="sharePreview">今日能量指数 78，木气偏盛。宜学习沟通，忌冲动。缓行之日，先修内，再求外。</p>
+                <div class="visibility-row" aria-label="可见范围">
+                  <button class="visibility-chip active" type="button" data-scope="仅亲密好友">仅亲密好友</button>
+                  <button class="visibility-chip" type="button" data-scope="全部好友">全部好友</button>
+                  <button class="visibility-chip" type="button" data-scope="仅自己">仅自己</button>
+                </div>
+                <button class="pill-button primary-button full-button" type="button" id="publishEnergy">✧ 让同频的人看见</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="task-stack" id="taskStack">
+            <article class="small-card peach-card">
+              <span class="tiny-icon paw-icon"></span>
+              <h3>贴纸行动建议 1</h3>
+              <p>学习、沟通、整理。先从最轻的一件事开始。</p>
+            </article>
+            <article class="small-card lavender-card">
+              <span class="tiny-icon moon-icon"></span>
+              <h3>贴纸行动建议 2</h3>
+              <p>冲动消费、情绪化表达、临时重大决定。</p>
+            </article>
+            <article class="small-card mint-card">
+              <span class="tiny-icon star-icon"></span>
+              <h3>贴纸行动建议 3</h3>
+              <p>把想法写下来，答案会比情绪更清楚。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section-block">
+        <div class="section-title">
+          <p class="eyebrow">Cute Tools</p>
+          <h2>每个入口都有一只小玄团</h2>
+          <p>功能不是冰冷模块，而是一张张可以被轻轻点开的生活贴纸。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card feature-card-button active" tabindex="0" data-feature="style">
+            <div class="mini-mascot hold-swatch"></div>
+            <h3>今日纳气穿搭</h3>
+            <p>樱花粉、雾蓝紫、奶油白和浅薄荷青，帮你穿出柔软的稳定感。</p>
+            <div class="swatches">
+              <span style="--color:#ffe3ee"></span>
+              <span style="--color:#e9d8ff"></span>
+              <span style="--color:#fff8f7"></span>
+              <span style="--color:#ddf4f0"></span>
+            </div>
+          </article>
+          <article class="feature-card feature-card-button" tabindex="0" data-feature="space">
+            <div class="mini-mascot broom"></div>
+            <h3>微风水调整</h3>
+            <p>小玄团拿着小扫帚，陪你用 5 分钟让空间变轻一点。</p>
+            <span class="chip">5 分钟可完成</span>
+          </article>
+          <article class="feature-card feature-card-button" tabindex="0" data-feature="breath">
+            <div class="mini-mascot candy"></div>
+            <h3>五行调息</h3>
+            <p>木火土金水变成软软小糖果球，提醒饮食、作息和呼吸节奏。</p>
+            <span class="chip">只做生活提醒</span>
+          </article>
+          <article class="feature-card feature-card-button" tabindex="0" data-feature="list">
+            <div class="mini-mascot stamp"></div>
+            <h3>时运清单</h3>
+            <p>计划、沟通、复盘变成三张小贴纸，完成后盖一个小爪印。</p>
+            <span class="chip">可加入待办</span>
+          </article>
+        </div>
+        <article class="feature-detail-panel" id="featureDetail">
+          <div>
+            <span class="sticker-label">已展开</span>
+            <h3>今日纳气穿搭 · 柔软稳定版</h3>
+            <p>选择一件低饱和浅色上衣，搭配奶油白或浅灰下装。随身带一个粉紫或薄荷色小物，让视觉先帮情绪降噪。</p>
+          </div>
+          <div class="detail-grid">
+            <section>
+              <h4>适合场景</h4>
+              <p>见人、沟通、学习、面试准备。避免太强对比，让自己看起来更安定。</p>
+            </section>
+            <section>
+              <h4>三步完成</h4>
+              <ol>
+                <li>先选最舒服的一件浅色衣物。</li>
+                <li>加一个小面积暖粉或薄荷配饰。</li>
+                <li>出门前对镜子说：今天慢一点也可以。</li>
+              </ol>
+            </section>
+          </div>
+        </article>
+      </section>
+
+      <section id="ask" class="section-block ask-block">
+        <div class="section-title">
+          <p class="eyebrow">Ask Xuantuan</p>
+          <h2>问天，不是问命</h2>
+          <p>把心里的小结说出来，小玄团 AI 会识别情绪、主题和诉求，陪你拆成当下之象、现实拆解和三步行动。</p>
+        </div>
+
+        <div class="ask-grid">
+          <article class="question-card">
+            <label for="questionInput">把心里的小结，说给小玄团听</label>
+            <textarea id="questionInput">我想离职，但不知道现在是不是合适。</textarea>
+            <button class="pill-button primary-button cloud-send" id="askButton" type="button">让小玄团 AI 回答</button>
+          </article>
+          <article class="answer-card" id="answerCard">
+            <div class="answer-title">
+              <div class="mini-mascot answer-pet"></div>
+              <div>
+                <span class="mini-label">小玄团 AI 回复</span>
+                <h3>先别急，我们把它拆小一点</h3>
+              </div>
+            </div>
+            <h4>当下之象</h4>
+            <p>现在更像是“动中求稳”的状态。你已经感到变化的必要，但手里的信息还没有足够完整。</p>
+            <h4>现实拆解</h4>
+            <ul>
+              <li>你真正想离开的原因是什么？</li>
+              <li>当前收入和储蓄能支持多长缓冲期？</li>
+              <li>有没有可以先验证的新方向？</li>
+            </ul>
+            <h4>三步行动</h4>
+            <ul>
+              <li>今天先写下 3 个想离职的真实原因。</li>
+              <li>本周更新简历，不急着投递。</li>
+              <li>找 1 位行业朋友了解当前机会。</li>
+            </ul>
+            <p class="soft-note">今天不需要立刻决定人生方向。小玄团陪你先把这一步走稳。</p>
+            <div class="anonymous-help">
+              <p>是否需要朋友的能量支持？生成一段匿名求助，让同频的人看见。</p>
+              <button class="pill-button soft-button sparkle-button" type="button" id="anonymousHelp">✧ 生成匿名求助</button>
+              <button class="text-button" type="button">不用了</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="energy" class="section-block energy-section">
+        <div class="section-title">
+          <p class="eyebrow">Energy Square</p>
+          <h2>能量共鸣</h2>
+          <p>感受同频的温暖。这里不展示阅读数和围观痕迹，只保留轻轻点亮、回应、传递和鼓励。</p>
+        </div>
+
+        <div class="energy-shell">
+          <div class="energy-aura">
+            <span class="pulse-dot"></span>
+            <strong>今日整体：木气生发，适合播种</strong>
+            <small>能量偏弱的朋友会优先出现，方便你把温暖送到最需要的地方。</small>
+          </div>
+
+          <div class="energy-layout">
+            <div class="energy-feed" id="energyFeed">
+              <article class="energy-card weak" data-name="阿栀">
+                <div class="energy-card-top">
+                  <span class="energy-avatar wood">栀</span>
+                  <div>
+                    <strong>阿栀</strong>
+                    <small>刚刚 · 共鸣度 96%</small>
+                  </div>
+                  <span class="energy-status weak">能量偏弱</span>
+                </div>
+                <p>今天面对一个选择，心里像有两条路同时亮着。想先听听自己的呼吸，再慢慢确认。</p>
+                <div class="energy-actions">
+                  <button type="button" data-action="light">✧ 点亮</button>
+                  <button type="button" data-action="reply">◌ 回应</button>
+                  <button type="button" data-action="send">➤ 传递</button>
+                  <button type="button" data-action="boost">♨ 鼓励</button>
+                </div>
+              </article>
+              <article class="energy-card calm" data-name="小满">
+                <div class="energy-card-top">
+                  <span class="energy-avatar water">满</span>
+                  <div>
+                    <strong>小满</strong>
+                    <small>18 分钟前 · 共鸣度 88%</small>
+                  </div>
+                  <span class="energy-status">能量平和</span>
+                </div>
+                <p>把桌面整理干净以后，脑子也安静了。今天只做三件事，不再把自己塞得太满。</p>
+                <div class="energy-actions">
+                  <button type="button" data-action="light">✧ 点亮</button>
+                  <button type="button" data-action="reply">◌ 回应</button>
+                  <button type="button" data-action="send">➤ 传递</button>
+                  <button type="button" data-action="boost">♨ 鼓励</button>
+                </div>
+              </article>
+              <article class="energy-card bright" data-name="南星">
+                <div class="energy-card-top">
+                  <span class="energy-avatar fire">星</span>
+                  <div>
+                    <strong>南星</strong>
+                    <small>42 分钟前 · 共鸣度 81%</small>
+                  </div>
+                  <span class="energy-status bright">能量偏旺</span>
+                </div>
+                <p>今天适合把拖了很久的话说清楚。不是为了争赢，只是让心里那盏灯亮一点。</p>
+                <div class="energy-actions">
+                  <button type="button" data-action="light">✧ 点亮</button>
+                  <button type="button" data-action="reply">◌ 回应</button>
+                  <button type="button" data-action="send">➤ 传递</button>
+                  <button type="button" data-action="boost">♨ 鼓励</button>
+                </div>
+              </article>
+            </div>
+
+            <aside class="energy-side">
+              <article class="privacy-card">
+                <h3>隐私与压力控制</h3>
+                <div class="visibility-row">
+                  <button class="visibility-chip active" type="button">亲密好友</button>
+                  <button class="visibility-chip" type="button">全部好友</button>
+                  <button class="visibility-chip" type="button">仅自己</button>
+                </div>
+                <label class="share-toggle compact">
+                  <input type="checkbox" />
+                  <span class="toggle-track"></span>
+                  <strong>今日不想被看见</strong>
+                </label>
+                <label class="share-toggle compact">
+                  <input type="checkbox" />
+                  <span class="toggle-track"></span>
+                  <strong>关闭能量广场</strong>
+                </label>
+              </article>
+              <article class="growth-card">
+                <h3>个人成长统计</h3>
+                <div class="growth-grid">
+                  <span><b>✧ 26</b>本月收到点亮</span>
+                  <span><b>➤ 14</b>你传递了能量</span>
+                  <span><b>♨ 9</b>朋友送来鼓励</span>
+                  <span><b>✦ 72%</b>建议完成率</span>
+                </div>
+                <div class="energy-network" aria-label="能量共鸣网络图">
+                  <i></i><i></i><i></i><i></i><strong>我</strong>
+                </div>
+              </article>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="avatar" class="section-block avatar-section">
+        <div class="section-title">
+          <p class="eyebrow">Avatar Creator</p>
+          <h2>创建数字形象</h2>
+          <p>给自己的情绪陪伴创建一个专属入口。这里沿用现有网站的浅粉、粉紫、奶油白风格。</p>
+        </div>
+
+        <article class="avatar-creator">
+          <div class="avatar-preview" id="avatarPreview" aria-label="数字形象预览">
+            <div class="mascot avatar-xuantuan" role="img" aria-label="粉色毛绒小玄团">
+              <span class="ear left"></span>
+              <span class="ear right"></span>
+              <span class="tail"></span>
+              <span class="face"><i></i><i></i><b></b></span>
+              <span class="blush left"></span>
+              <span class="blush right"></span>
+              <span class="bell"></span>
+            </div>
+          </div>
+          <label class="avatar-field">
+            <span>昵称</span>
+            <input id="nicknameInput" type="text" placeholder="留空则为「朋友」" />
+          </label>
+          <div class="avatar-mode-row" aria-label="形象类型选择">
+            <button class="avatar-mode selected" type="button" data-avatar-mode="default">☁<span>默认·小玄团</span></button>
+            <button class="avatar-mode" type="button" data-avatar-mode="animal">🐼<span>选个小动物</span></button>
+            <button class="avatar-mode" type="button" data-avatar-mode="plant">🌵<span>选个植物</span></button>
+          </div>
+          <div class="avatar-picker" id="avatarPicker" hidden></div>
+          <div class="avatar-actions">
+            <button class="pill-button soft-button" type="button" id="skipAvatar">以后再说</button>
+            <button class="pill-button primary-button" type="button" id="saveAvatar">保存形象</button>
+          </div>
+          <p class="avatar-save-note" id="avatarSaveNote" aria-live="polite"></p>
+        </article>
+      </section>
+
+      <section id="rhythm" class="section-block">
+        <div class="section-title">
+          <p class="eyebrow">Life Rhythm</p>
+          <h2>看见自己的生活节律</h2>
+          <p>低落日不被标红，也不被批评。小玄团会陪你温柔回看这 30 天。</p>
+        </div>
+
+        <div class="rhythm-grid">
+          <article class="chart-card">
+            <div class="card-header">
+              <span class="sticker-label">个人生活节律图谱</span>
+              <span class="date-pill" id="rhythmRangePill">过去 30 天</span>
+            </div>
+            <div id="rhythmChartWrap"></div>
+          </article>
+          <div class="insight-stack" id="rhythmInsights">
+          </div>
+        </div>
+      </section>
+
+      <section id="account" class="section-block account-section">
+        <div class="section-title">
+          <p class="eyebrow">Personal Account</p>
+          <h2>个人账户与资料维护</h2>
+          <p>登录后，昵称、头像、心情记录、行动完成情况会同步到网站每个与个人相关的功能模块。</p>
+        </div>
+
+        <div class="account-grid">
+          <article class="account-card" id="authPanel">
+            <span class="sticker-label">注册 / 登录</span>
+            <h3>进入你的 XuanLife</h3>
+            <label class="account-field">
+              <span>昵称</span>
+              <input id="authNickname" type="text" placeholder="例如：小秋" />
+            </label>
+            <label class="account-field">
+              <span>邮箱</span>
+              <input id="authEmail" type="email" placeholder="hello@xuanlife.local" />
+            </label>
+            <label class="account-field">
+              <span>密码</span>
+              <input id="authPassword" type="password" placeholder="至少 4 位，用于本地演示" />
+            </label>
+            <div class="account-actions">
+              <button class="pill-button primary-button" type="button" id="registerButton">注册账户</button>
+              <button class="pill-button soft-button" type="button" id="loginButton">登录</button>
+            </div>
+          </article>
+
+          <article class="account-card" id="profilePanel">
+            <span class="sticker-label">个人资料</span>
+            <h3 id="profileTitle">当前未登录</h3>
+            <label class="account-field">
+              <span>显示昵称</span>
+              <input id="profileNickname" type="text" placeholder="登录后可维护" />
+            </label>
+            <label class="account-field">
+              <span>今日心情指数</span>
+              <input id="profileMood" type="range" min="30" max="100" value="78" />
+            </label>
+            <label class="account-field">
+              <span>本月重点</span>
+              <select id="profileFocus">
+                <option>工作选择</option>
+                <option>关系沟通</option>
+                <option>学习计划</option>
+                <option>睡眠与身体</option>
+                <option>金钱安全感</option>
+              </select>
+            </label>
+            <label class="account-field">
+              <span>给自己的提醒</span>
+              <textarea id="profileNote" placeholder="写一句今天想被温柔提醒的话"></textarea>
+            </label>
+            <div class="account-actions">
+              <button class="pill-button primary-button" type="button" id="saveProfileButton">保存资料并同步</button>
+              <button class="pill-button soft-button" type="button" id="logoutButton">退出登录</button>
+            </div>
+          </article>
+
+          <article class="account-card account-sync-card">
+            <span class="sticker-label">联动状态</span>
+            <h3>已同步到</h3>
+            <div class="sync-list" id="syncList">
+              <span>今日能量卡</span>
+              <span>贴纸行动建议</span>
+              <span>问天回复</span>
+              <span>节律图谱</span>
+              <span>能量广场</span>
+              <span>数字形象</span>
+            </div>
+            <p id="accountSyncNote">登录后，这里会显示你的个人账户同步状态。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="brand">
+        <span class="brand-pet tiny-pet" aria-hidden="true">
+          <span class="ear left"></span><span class="ear right"></span>
+          <span class="face"><i></i><i></i><b></b></span>
+        </span>
+        <span>
+          <strong>XuanLife</strong>
+          <small>玄学只是仪式感，行动才是下一步</small>
+        </span>
+      </div>
+      <p>温柔、可爱、清晰、克制。</p>
+    </footer>
+
+    <div class="dialog-backdrop" id="askDialog" aria-hidden="true">
+      <section class="ask-dialog" role="dialog" aria-modal="true" aria-labelledby="askDialogTitle">
+        <button class="dialog-close" type="button" id="closeAskDialog" aria-label="关闭问天对话">×</button>
+        <div class="answer-title">
+          <div class="mini-mascot answer-pet"></div>
+          <div>
+            <span class="mini-label">问天模式</span>
+            <h2 id="askDialogTitle">把此刻的问题交给小玄团</h2>
+          </div>
+        </div>
+        <div class="dialog-thread" id="dialogThread">
+          <p class="pet-bubble">我会先接住你的情绪，再陪你把问题拆成今天能走的一小步。</p>
+        </div>
+        <div class="dialog-input-row">
+          <input id="dialogQuestion" type="text" placeholder="输入任何让你挂心的问题" />
+          <button class="pill-button primary-button" type="button" id="dialogAskButton">发送</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="sheet-backdrop" id="energySheet" aria-hidden="true">
+      <section class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <button class="dialog-close" type="button" id="closeSheet" aria-label="关闭弹窗">×</button>
+        <h3 id="sheetTitle">回应能量</h3>
+        <div id="sheetContent"></div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

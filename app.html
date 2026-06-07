@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XuanLife 手机 App / 小程序原型</title>
+    <meta name="description" content="XuanLife 粉紫治愈版手机 App 和小程序核心界面。" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="mini-body">
+    <main class="mini-shell" aria-label="XuanLife 手机 App 小程序原型">
+      <section class="mini-program">
+        <header class="mini-header">
+          <div>
+            <span class="mini-label">XuanLife</span>
+            <h1>今天，先抱抱自己</h1>
+          </div>
+          <div class="mascot header-mascot" aria-label="小玄团">
+            <span class="ear left"></span>
+            <span class="ear right"></span>
+            <span class="tail"></span>
+            <span class="face"><i></i><i></i><b></b></span>
+            <span class="blush left"></span>
+            <span class="blush right"></span>
+          </div>
+        </header>
+
+        <section class="mini-view active" id="view-today">
+          <article class="mini-hero-card">
+            <div class="card-header">
+              <span class="sticker-label">今日能量</span>
+              <span class="date-pill" id="miniTodayDate">78</span>
+            </div>
+            <p class="live-date-note" id="miniDateTime">正在读取当前日期时间...</p>
+            <h2>缓行，整理，沟通</h2>
+            <p>今天只完成一件小事也很好，它会成为你往前走的证据。</p>
+            <div class="mini-energy-row">
+              <div class="candy-ring small">
+                <svg viewBox="0 0 140 140" role="img">
+                  <circle class="ring-back" cx="70" cy="70" r="55"></circle>
+                  <circle class="ring-main" cx="70" cy="70" r="55"></circle>
+                  <g class="ring-dots">
+                    <circle cx="70" cy="15" r="6"></circle>
+                    <circle cx="125" cy="70" r="5"></circle>
+                    <circle cx="70" cy="125" r="6"></circle>
+                    <circle cx="15" cy="70" r="5"></circle>
+                  </g>
+                </svg>
+                <strong>78</strong>
+              </div>
+              <div class="tag-cloud">
+                <span>学习</span>
+                <span>沟通</span>
+                <span>整理</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="mini-card fortune-card" id="fortuneCard">
+            <div class="mini-mascot card-pet"></div>
+            <span class="mini-label">今日签</span>
+            <p>缓行之日，先抱抱自己，再求外。</p>
+            <button class="icon-text-button paw-button-text" id="flipFortune" type="button">小爪换一句</button>
+          </article>
+
+          <article class="mini-card">
+            <h2>三张贴纸行动建议</h2>
+            <label class="task-check">
+              <input type="checkbox" />
+              <span>写下最困扰你的一个问题</span>
+            </label>
+            <label class="task-check">
+              <input type="checkbox" />
+              <span>把它拆成事实、感受、下一步</span>
+            </label>
+            <label class="task-check">
+              <input type="checkbox" />
+              <span>今晚完成 5 分钟复盘</span>
+            </label>
+          </article>
+
+          <article class="mini-card outfit-card">
+            <h2>今日纳气穿搭</h2>
+            <div class="swatches">
+              <span style="--color:#ffe3ee"></span>
+              <span style="--color:#e9d8ff"></span>
+              <span style="--color:#fff8f7"></span>
+              <span style="--color:#ddf4f0"></span>
+            </div>
+            <p>樱花粉、雾蓝紫、奶油白和浅薄荷青，适合柔软而稳定的一天。</p>
+          </article>
+        </section>
+
+        <section class="mini-view" id="view-ask">
+          <article class="chat-panel">
+            <div class="chat-thread" id="appChat">
+              <p class="pet-bubble">把心里的小结说给小玄团 AI 听，我会按你的问题生成不同回复。</p>
+              <p class="user-bubble">我想离职，但不知道现在是不是合适。</p>
+              <p class="pet-bubble">工作问题先稳住地面。今天先写下想改变的工作处境，再准备一个低风险验证动作。</p>
+            </div>
+            <div class="send-row">
+              <button class="paw-send" type="button" aria-label="小爪快捷输入"></button>
+              <input id="appQuestion" value="我想换城市生活，但有点害怕" />
+              <button class="cloud-send-icon" id="sendQuestion" type="button" aria-label="发送"></button>
+            </div>
+          </article>
+
+          <article class="mini-card">
+            <h2>小玄团 AI 结构</h2>
+            <div class="mode-grid">
+              <span>当下之象</span>
+              <span>现实拆解</span>
+              <span>三步行动</span>
+              <span>温柔提醒</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="mini-view" id="view-features">
+          <article class="mini-card">
+            <div class="card-header">
+              <span class="sticker-label">全部功能</span>
+              <span class="date-pill">贴纸工具</span>
+            </div>
+            <h2>每个入口都可执行</h2>
+            <p>网站端的纳气穿搭、微风水调整、五行调息、时运清单都会在小程序里保留。</p>
+          </article>
+          <article class="mini-card summary-card">
+            <h2>功能模块</h2>
+            <p><span>今日纳气穿搭</span><strong>柔软稳定</strong></p>
+            <p><span>微风水调整</span><strong>5 分钟轻空间</strong></p>
+            <p><span>五行调息</span><strong>糖果呼吸</strong></p>
+            <p><span>时运清单</span><strong>三步完成</strong></p>
+          </article>
+          <article class="mini-card">
+            <h2>三步完成</h2>
+            <label class="task-check">
+              <input type="checkbox" />
+              <span>选择今天最需要的功能模块</span>
+            </label>
+            <label class="task-check">
+              <input type="checkbox" />
+              <span>完成一个 5 到 25 分钟的小行动</span>
+            </label>
+            <label class="task-check">
+              <input type="checkbox" />
+              <span>在账户里同步完成状态</span>
+            </label>
+          </article>
+        </section>
+
+        <section class="mini-view" id="view-rhythm">
+          <article class="mini-card">
+            <div class="card-header">
+              <span class="sticker-label">30 天</span>
+              <span class="date-pill">生活节律</span>
+            </div>
+            <div id="miniRhythmChartWrap"></div>
+          </article>
+          <article class="mini-card summary-card" id="miniRhythmSummary">
+            <h2>本月复盘</h2>
+            <p><span>最常出现</span><strong>工作选择</strong></p>
+            <p><span>最有效行动</span><strong>睡前复盘</strong></p>
+            <p><span>本月提醒</span><strong>少一点急答</strong></p>
+          </article>
+          <article class="mini-card mint-card">
+            <h2>微风水调整</h2>
+            <p>今天清出桌面左前方 30cm 空间，把一个悬而未决的待办写到纸上。</p>
+          </article>
+        </section>
+
+        <section class="mini-view" id="view-energy">
+          <article class="mini-card">
+            <div class="card-header">
+              <span class="sticker-label">能量广场</span>
+              <span class="date-pill">同频</span>
+            </div>
+            <h2>轻轻点亮彼此</h2>
+            <p>这里同步网站能量广场的核心动作：点亮、回应、传递和鼓励。</p>
+            <div class="energy-actions mini-energy-actions">
+              <button type="button" data-mini-action="light">✧ 点亮</button>
+              <button type="button" data-mini-action="reply">◌ 回应</button>
+              <button type="button" data-mini-action="send">➤ 传递</button>
+              <button type="button" data-mini-action="boost">♨ 鼓励</button>
+            </div>
+          </article>
+          <article class="mini-card">
+            <h2>我的发布</h2>
+            <p id="miniEnergyPreview">登录后，今日能量卡会同步成你的能量广场草稿。</p>
+          </article>
+        </section>
+
+        <section class="mini-view" id="view-avatar">
+          <article class="mini-card">
+            <div class="card-header">
+              <span class="sticker-label">数字形象</span>
+              <span class="date-pill">小玄团</span>
+            </div>
+            <div class="mini-avatar-preview">
+              <div class="mascot header-mascot" aria-label="小玄团">
+                <span class="ear left"></span>
+                <span class="ear right"></span>
+                <span class="tail"></span>
+                <span class="face"><i></i><i></i><b></b></span>
+                <span class="blush left"></span>
+                <span class="blush right"></span>
+                <span class="bell"></span>
+              </div>
+            </div>
+            <p id="miniAvatarNote">网站端保存的昵称和数字形象会显示在这里。</p>
+          </article>
+          <article class="mini-card outfit-card">
+            <h2>今日纳气穿搭</h2>
+            <div class="swatches">
+              <span style="--color:#ffe3ee"></span>
+              <span style="--color:#e9d8ff"></span>
+              <span style="--color:#fff8f7"></span>
+              <span style="--color:#ddf4f0"></span>
+            </div>
+            <p>柔粉、浅绿、奶油白保持不变，只让形象更贴近小玄团新样式。</p>
+          </article>
+        </section>
+
+        <section class="mini-view" id="view-account">
+          <article class="mini-card">
+            <div class="card-header">
+              <span class="sticker-label">个人账户</span>
+              <span class="date-pill" id="miniAccountState">未登录</span>
+            </div>
+            <h2 id="miniAccountTitle">请先在网站端注册或登录</h2>
+            <p id="miniAccountNote">账户昵称、今日心情、本月重点和提醒会同步到小程序全部菜单。</p>
+          </article>
+          <article class="mini-card summary-card">
+            <h2>同步功能</h2>
+            <p><span>今日</span><strong>能量与行动</strong></p>
+            <p><span>问天</span><strong>个人化回复</strong></p>
+            <p><span>节律</span><strong>30 天心情</strong></p>
+            <p><span>能量广场</span><strong>发布与互动</strong></p>
+          </article>
+        </section>
+
+        <nav class="mini-tabs" aria-label="小程序底部导航">
+          <button class="tab active" type="button" data-view="today">
+            <span class="tab-mark paw-tab"></span>
+            今日
+          </button>
+          <button class="tab" type="button" data-view="ask">
+            <span class="tab-mark bubble-tab"></span>
+            问天
+          </button>
+          <button class="tab" type="button" data-view="features">
+            <span class="tab-mark grid-tab"></span>
+            功能
+          </button>
+          <button class="tab" type="button" data-view="rhythm">
+            <span class="tab-mark tail-tab"></span>
+            节律
+          </button>
+          <button class="tab" type="button" data-view="energy">
+            <span class="tab-mark star-tab"></span>
+            广场
+          </button>
+          <button class="tab" type="button" data-view="avatar">
+            <span class="tab-mark pet-tab"></span>
+            形象
+          </button>
+          <button class="tab" type="button" data-view="account">
+            <span class="tab-mark user-tab"></span>
+            账户
+          </button>
+        </nav>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
